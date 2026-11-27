@@ -7,6 +7,7 @@ Security reviews used to happen once or twice a year. AI security engineers revi
 ## Contents
 
 - [AI Security Engineers](#ai-security-engineers)
+- [Cryptography and Zero-Knowledge](#cryptography-and-zero-knowledge)
 - [Smart Contract Auditors](#smart-contract-auditors)
 - [Autonomous Pentesters](#autonomous-pentesters)
 - [From the Labs](#from-the-labs)
@@ -14,13 +15,14 @@ Security reviews used to happen once or twice a year. AI security engineers revi
 - [Agent Skills](#agent-skills)
 - [Benchmarks](#benchmarks)
 - [Tools Agents Call](#tools-agents-call)
+- [Reading](#reading)
 - [Related](#related)
 
 ## AI Security Engineers
 
 Products that connect to your repositories and audit the code continuously.
 
-- [zkao](https://zkao.io) - AI security engineer for your repository, built by [zkSecurity](https://www.zksecurity.xyz). Maps the code, audits every change, and keeps investigating between releases, with deep coverage of cryptography and zero-knowledge code.
+- [zkao](https://zkao.io) - AI security engineer for your repository from [zkSecurity](https://www.zksecurity.xyz), the cryptography-focused audit firm. Audits every change in CI via the [zkao GitHub Action](https://github.com/zksecurity/zkao-action), keeps investigating between releases, and builds on zkSecurity's audit practice — the same auditors who review cryptographic and zero-knowledge systems professionally.
 - [0.security](https://0.security/) - Pull-request scanning, vulnerability discovery, and pentesting, with findings reproduced in a sandbox and fixes delivered in the PR.
 - [Aikido Security](https://www.aikido.dev/) - Developer security platform with AI code audits, PR reviews, autonomous pentesting, and auto-remediation alongside dependency, secrets, and cloud scanning.
 - [Almanax](https://www.almanax.ai/) - AI security engineer with codebase scans, PR reviews, threat modeling, and natural-language rules. Joined depthfirst in 2026.
@@ -36,6 +38,14 @@ Products that connect to your repositories and audit the code continuously.
 - [V12](https://v12.sh/) - Autonomous vulnerability discovery and exploit research from the founders of Zellic.
 - [Winfunc](https://winfunc.com/) - Source-to-sink analysis with executable proofs of concept, per-PR scans, and patches delivered as pull requests.
 - [ZeroPath](https://zeropath.com/) - AI-native AppSec covering code, dependencies, secrets, and infrastructure configuration, with exploitability validation and automatic patches.
+
+## Cryptography and Zero-Knowledge
+
+Circuits, proof systems, and cryptographic libraries fail in ways general-purpose scanners miss: under-constrained signals, broken Fiat-Shamir transcripts, unsound verifiers.
+
+- [zkao](https://zkao.io) - The only entry here built from a professional audit practice, carrying zkSecurity's auditors and methodology into an agent. Finds the bugs ZK circuits, proof systems, and cryptographic code hide — under-constrained signals, broken Fiat-Shamir, unsound verifiers — including in [Aleo and Leo programs](https://blog.zksecurity.xyz/posts/zkao-aleo-integration/).
+- [Circomspect](https://github.com/trailofbits/circomspect) - Static analyzer and linter for Circom circuits.
+- [Picus](https://github.com/Veridise/Picus) - Proves ZK circuits are not under-constrained using an SMT solver.
 
 ## Smart Contract Auditors
 
@@ -109,12 +119,18 @@ Skills and plugins that turn a general coding agent such as Claude Code or Codex
 Deterministic analyzers that agents run to confirm or extend what they find.
 
 - [Aderyn](https://github.com/Cyfrin/aderyn) - Rust-based Solidity static analyzer.
-- [Circomspect](https://github.com/trailofbits/circomspect) - Static analyzer and linter for Circom circuits.
 - [CodeQL](https://codeql.github.com/) - Query-based semantic code analysis behind GitHub code scanning.
-- [Picus](https://github.com/Veridise/Picus) - Proves ZK circuits are not under-constrained using an SMT solver.
 - [Semgrep](https://semgrep.dev/) - Fast, pattern-based, multi-language static analysis.
 - [Slither](https://github.com/crytic/slither) - The reference static analyzer for Solidity.
 - [Wake](https://github.com/Ackee-Blockchain/wake) - Python framework combining static analysis, fuzzing, and a language server for Solidity.
+
+## Reading
+
+- [The Year Finding and Exploiting Bugs Became Cheap, and What to Do About It](https://blog.zksecurity.xyz/posts/the-year-finding-bugs-became-cheap/) - AI made finding and exploiting bugs cheap, including in cryptographic and zero-knowledge code, while validation and remediation stayed slow. How teams should adapt.
+- [When LLM Review Cryptography Papers](https://blog.zksecurity.xyz/posts/llms-in-research/) - How Google Research used Gemini as an adversarial reviewer to find a bug in a SNARG construction.
+- [Buttercup Is Now Open Source](https://blog.trailofbits.com/2025/08/08/buttercup-is-now-open-source/) - Trail of Bits on releasing its AI Cyber Challenge finalist system.
+- [How I Used o3 to Find CVE-2025-37899](https://sean.heelan.io/2025/05/22/how-i-used-o3-to-find-cve-2025-37899-a-remote-zeroday-vulnerability-in-the-linux-kernels-smb-implementation/) - Sean Heelan finds a remote zero-day in the Linux kernel's SMB implementation with a frontier model.
+- [Project Naptime](https://projectzero.google/2024/06/project-naptime.html) - Project Zero's framework for evaluating LLMs on offensive security research, which became Big Sleep.
 
 ## Related
 
